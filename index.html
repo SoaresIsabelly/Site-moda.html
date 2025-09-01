@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title> Paris Fashion News</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  </head>
+  <body>
+    <h1>Bem-vindo/a, GlitterQueen! 💅</h1>
+    
+    <header>
+      <h1>🖤 Moda Parisiense 💛</h1>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="shop.html">Loja</a>
+        <a href="estilistas.html">Estilistas</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="editorial">
+        <article>
+          <img src="assets/images/look1.jpg" alt="Alta-costura Paris" />
+          <h2>Alta-Costura: O Retorno dos Bordados</h2>
+          <p>Os ateliês parisienses apostam em bordados manuais com fios dourados e cristais. Uma ode ao luxo artesanal que redefine o conceito de sofisticação.</p>
+          <textarea placeholder="Comente sua peça favorita..."></textarea>
+          <button>Enviar</button>
+        </article>
+        <article>
+          <img src="assets/images/look2.jpg" alt="Minimalismo dourado" />
+          <h2>Minimalismo Dourado: Menos é Luxo</h2>
+          <p>Silhuetas limpas, tecidos nobres e detalhes metálicos. O novo minimalismo parisiense é silenciosamente poderoso — e absolutamente glamouroso.</p>
+          <textarea placeholder="Você usaria esse look?"></textarea>
+          <button>Enviar</button>
+        </article>
+        <article>
+          <img src="assets/images/look3.jpg" alt="Moda de rua em Paris" />
+          <h2>Moda de Rua: O Preto Reinventado</h2>
+          <p>Do couro ao veludo, o preto ganha novas texturas e formas nas ruas de Paris. Misturado com dourado, ele se torna símbolo de atitude e elegância urbana.</p>
+          <textarea placeholder="Qual peça te representa?"></textarea>
+          <button>Enviar</button>
+        </article>
+      </section>
+    </main>
+
+    <section class="comentarios-fixados" style="max-width:900px;margin:40px auto 0 auto;padding:20px 0;">
+      <h2 style="color:#d4af37;">Comentários dos Produtos</h2>
+      <ul id="lista-comentarios" style="list-style:none;padding:0;"></ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Moda Parisiense — por Paris Fashion</p>
+    </footer>
+  </body>
+  <script>
+    // Exibe comentários dos produtos salvos no localStorage
+    const nomes = [
+      'Pulseira Dior',
+      'Maiô Dior',
+      'Vestido Dior',
+      'Bolsa Dior',
+      'Óculos Dior'
+    ];
+    const lista = document.getElementById('lista-comentarios');
+    nomes.forEach(function(nome, idx) {
+      const comentario = localStorage.getItem('comentario_produto_' + idx);
+      if (comentario && comentario.trim() !== '') {
+        const li = document.createElement('li');
+        li.style.background = '#222';
+        li.style.color = '#fff';
+        li.style.marginBottom = '12px';
+        li.style.borderRadius = '8px';
+        li.style.padding = '12px 18px';
+        li.innerHTML = `<strong style='color:#d4af37;'>${nome}:</strong> ${comentario}`;
+        lista.appendChild(li);
+      }
+    });
+  </script>
+</html>
+
+
+

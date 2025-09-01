@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <meta charset="UTF-8">
+  <title>Loja da Bebelly</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🖤 Loja da Bebelly 💛</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="shop.html">Loja</a>
+      <a href="estilistas.html">Estilistas</a>
+      <a href="comments.html">Comentários</a>
+    </nav>
+  </header>
+  <main>
+  <div class="galeria-produtos">
+    <div class="produto" data-nome="Pulseira Dior" data-valor="R$ 3.800,00" data-img="pulseira.png" data-desc="Pulseira elegante com detalhes dourados, perfeita para ocasiões especiais.">
+      <img src="pulseira.png" alt="Pulseira Dior">
+      <p>Pulseira Dior - R$ 3.800,00</p>
+      <span class="descricao-produto">Pulseira elegante com detalhes dourados, perfeita para ocasiões especiais.</span>
+      <div class="comentario-area">
+        <div class="comentario-input-wrapper">
+          <span class="emoji-balao">💬</span>
+          <input type="text" class="comentario-input" placeholder="Digite algo divertido..." maxlength="120" autocomplete="off">
+          <button class="btn-comentar" title="Enviar comentário">✈️</button>
+        </div>
+        <div class="comentario-fixado"></div>
+      </div>
+    </div>
+    <div class="produto" data-nome="Maiô Dior" data-valor="R$ 7.000,00" data-img="maiodior.png" data-desc="Maiô sofisticado, modelagem exclusiva e tecido premium para seu verão.">
+      <img src="maiodior.png" alt="Maiô Dior">
+      <p>Maiô Dior - R$ 7.000,00</p>
+      <span class="descricao-produto">Maiô sofisticado, modelagem exclusiva e tecido premium para seu verão.</span>
+      <div class="comentario-area">
+        <div class="comentario-input-wrapper">
+          <span class="emoji-balao">💬</span>
+          <input type="text" class="comentario-input" placeholder="Digite algo divertido..." maxlength="120" autocomplete="off">
+          <button class="btn-comentar" title="Enviar comentário">✈️</button>
+        </div>
+        <div class="comentario-fixado"></div>
+      </div>
+    </div>
+    <div class="produto" data-nome="Vestido Dior" data-valor="R$ 25.000,00" data-img="dior.png" data-desc="Vestido de alta-costura, bordado à mão, inspirado na moda parisiense.">
+      <img src="dior.png" alt="Vestido Dior">
+      <p>Vestido Dior - R$ 25.000,00</p>
+      <span class="descricao-produto">Vestido de alta-costura, bordado à mão, inspirado na moda parisiense.</span>
+      <div class="comentario-area">
+        <div class="comentario-input-wrapper">
+          <span class="emoji-balao">💬</span>
+          <input type="text" class="comentario-input" placeholder="Digite algo divertido..." maxlength="120" autocomplete="off">
+          <button class="btn-comentar" title="Enviar comentário">✈️</button>
+        </div>
+        <div class="comentario-fixado"></div>
+      </div>
+    </div>
+    <div class="produto" data-nome="Bolsa Dior" data-valor="R$ 18.500,00" data-img="Bolsa Dior.png" data-desc="Bolsa icônica, acabamento impecável e design atemporal da Dior.">
+      <img src="Bolsa Dior.png" alt="Bolsa Dior">
+      <p>Bolsa Dior - R$ 18.500,00</p>
+      <span class="descricao-produto">Bolsa icônica, acabamento impecável e design atemporal da Dior.</span>
+      <div class="comentario-area">
+        <div class="comentario-input-wrapper">
+          <span class="emoji-balao">💬</span>
+          <input type="text" class="comentario-input" placeholder="Digite algo divertido..." maxlength="120" autocomplete="off">
+          <button class="btn-comentar" title="Enviar comentário">✈️</button>
+        </div>
+        <div class="comentario-fixado"></div>
+      </div>
+    </div>
+    <div class="produto" data-nome="Óculos Dior" data-valor="R$ 4.400,00" data-img="oculosdior.png" data-desc="Óculos de sol com armação exclusiva, proteção UV e muito estilo.">
+      <img src="oculosdior.png" alt="Óculos Dior">
+      <p>Óculos Dior - R$ 4.400,00</p>
+      <span class="descricao-produto">Óculos de sol com armação exclusiva, proteção UV e muito estilo.</span>
+      <div class="comentario-area">
+        <div class="comentario-input-wrapper">
+          <span class="emoji-balao">💬</span>
+          <input type="text" class="comentario-input" placeholder="Digite algo divertido..." maxlength="120" autocomplete="off">
+          <button class="btn-comentar" title="Enviar comentário">✈️</button>
+        </div>
+        <div class="comentario-fixado"></div>
+      </div>
+    </div>
+  </div>
+  </main>
+  <!-- Modal de Produto -->
+  <div id="modal-produto" class="modal-produto" style="display:none;">
+    <div class="modal-conteudo">
+      <span class="fechar-modal" id="fechar-modal">&times;</span>
+      <img id="modal-img" src="" alt="" style="max-width:220px; border-radius:10px; margin-bottom:10px;">
+      <h2 id="modal-nome"></h2>
+      <p id="modal-valor" style="font-weight:bold;"></p>
+      <p id="modal-desc" style="color:#444;"></p>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2025 Moda Parisiense — por bebelly</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

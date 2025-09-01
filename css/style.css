@@ -1,0 +1,522 @@
+.comentario-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #fffbe7;
+  border-radius: 30px;
+  border: 2px solid #d4af37;
+  padding: 3px 10px 3px 8px;
+  box-shadow: 0 2px 8px rgba(212,175,55,0.07);
+  margin-bottom: 4px;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+.comentario-input-wrapper.ativo {
+  border: 2px solid #ffb300;
+  box-shadow: 0 0 0 3px #ffe082;
+}
+.emoji-balao {
+  font-size: 1.3em;
+  margin-right: 6px;
+  user-select: none;
+}
+.comentario-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1em;
+  font-family: 'Montserrat', sans-serif;
+  flex: 1;
+  padding: 7px 0;
+  color: #222;
+  transition: color 0.2s;
+}
+.comentario-input::placeholder {
+  color: #d4af37;
+  opacity: 1;
+  font-style: italic;
+  animation: placeholderAnim 2.5s infinite alternate;
+}
+@keyframes placeholderAnim {
+  0% { color: #d4af37; }
+  100% { color: #ffb300; }
+}
+.btn-comentar {
+  background: linear-gradient(90deg, #ffe082, #ffd54f);
+  color: #d4af37;
+  font-weight: bold;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2em;
+  margin-left: 6px;
+  box-shadow: 0 2px 6px rgba(212,175,55,0.10);
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+.btn-comentar:hover {
+  background: #ffd54f;
+  color: #fff;
+  transform: scale(1.12) rotate(-8deg);
+}
+.comentario-fixado {
+  background: #fffbe7;
+  color: #d4af37;
+  border-radius: 18px;
+  padding: 8px 16px;
+  margin-top: 6px;
+  font-size: 1em;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 18px;
+  box-shadow: 0 1px 4px rgba(212,175,55,0.07);
+  transition: background 0.3s, color 0.3s;
+}
+/* Modal Produto */
+.modal-produto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.7);
+}
+.modal-conteudo {
+  background: #fff;
+  color: #222;
+  border-radius: 16px;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  text-align: center;
+  min-width: 280px;
+  max-width: 90vw;
+  position: relative;
+}
+.fechar-modal {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 2rem;
+  color: #d4af37;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+.fechar-modal:hover {
+  color: #000;
+}
+.descricao-produto {
+  display: block;
+  margin-top: 8px;
+  color: #444;
+  font-size: 1em;
+  font-family: 'Montserrat', sans-serif;
+  background: #f8f8f8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+/* Importando fontes elegantes */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Playfair Display', serif;
+  background-color: #000; /* fundo preto */
+  color: #f5f5f5; /* texto claro */
+}
+
+/* Cabeçalho com glamour */
+header {
+  background-color: #000;
+  color: #d4af37; /* dourado */
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 2px solid #d4af37;
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #d4af37;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+/* Conteúdo principal */
+main {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Seções de notícias e produtos */
+.news article, .products .product {
+  background-color: #111;
+  border: 1px solid #d4af37;
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Fundo glamouroso */
+body {
+  background: linear-gradient(135deg, #000000, #d4af37);
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+/* Formulário centralizado com estilo */
+.form-page form {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  max-width: 400px;
+  margin: 50px auto;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Animação de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs com efeito de foco */
+form input:focus, form textarea:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 10px #d4af37;
+  outline: none;
+}
+
+/* Botões animados */
+button {
+  background: linear-gradient(90deg, #d4af37, #fff);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #d4af37;
+}
+
+
+
+/* Estilo para landing page */
+body.landing {
+  background: url('../assets/images/destaque.jpg') no-repeat center center;
+  background-size: cover;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(212,175,55,0.3));
+  padding: 60px;
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(212,175,55,0.5);
+}
+
+header h1 {
+  font-size: 3em;
+  color: #d4af37;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.buttons .button {
+  background: linear-gradient(90deg, #d4af37, #fff);
+  color: #000;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
+}
+
+.buttons .button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #d4af37;
+}
+
+
+
+
+
+.editorial article {
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 1px solid #d4af37;
+  padding: 30px;
+  margin-bottom: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.editorial img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.editorial h2 {
+  color: #d4af37;
+  font-size: 2em;
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.editorial p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1em;
+  margin-bottom: 20px;
+  color: #f5f5f5;
+}
+
+.editorial textarea {
+  width: 100%;
+  padding: 10px;
+  background-color: #222;
+  border: 1px solid #d4af37;
+  color: #fff;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  resize: none;
+}
+
+.editorial button {
+  background: linear-gradient(90deg, #d4af37, #fff);
+  color: #000;
+  font-weight: bold;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.editorial button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #d4af37;
+}
+/* Rodapé sofisticado */
+footer {
+  background-color: #000;
+  color: #d4af37;
+  text-align: center;
+  padding: 20px;
+  border-top: 2px solid #d4af37;
+  margin-top: 40px;
+}   
+footer p {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+footer a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+footer a:hover {
+  color: #fff;
+}
+
+
+
+.designers {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.designer-card {
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 1px solid #d4af37;
+  padding: 30px;
+  margin-bottom: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.designer-card h2 {
+  color: #d4af37;
+  font-size: 2em;
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.designer-card .quote {
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.designer-card p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1em;
+  color: #f5f5f5;
+  margin-bottom: 10px;
+}
+.designer-card a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+.designer-card a:hover {
+  color: #e9b90d;
+}
+/* Estilo para a seção de produtos */
+.galeria-produtos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 30px;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  background-color: #fafafa;
+  box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+.produto {
+  width: 220px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: #fff;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.produto:hover {
+  transform: scale(1.05);
+}
+
+.produto img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* ...existing code... */
+
+/* Barra de comentários divertida (comments.html) */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 400px;
+  margin: 30px auto 20px auto;
+  background: #fffbe7;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(212,175,55,0.10);
+  padding: 18px 20px 14px 20px;
+  border: 2px solid #d4af37;
+}
+form textarea {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1.1em;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 12px;
+  background: #fff;
+  color: #222;
+  resize: none;
+  min-height: 60px;
+  outline: none;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+form textarea:focus {
+  box-shadow: 0 0 0 2px #ffe082;
+  border: 1.5px solid #ffb300;
+}
+form button {
+  background: linear-gradient(90deg, #ffe082, #ffd54f);
+  color: #d4af37;
+  font-weight: bold;
+  border: none;
+  padding: 10px 0;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1em;
+  box-shadow: 0 2px 6px rgba(212,175,55,0.10);
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+form button:hover {
+  background: #ffd54f;
+  color: #fff;
+  transform: scale(1.07) rotate(-4deg);
+}
+
+#comments-section {
+  max-width: 400px;
+  margin: 0 auto 30px auto;
+}
+.comment-card {
+  background: #fffbe7;
+  color: #d4af37;
+  border-radius: 18px;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  font-size: 1.08em;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 1px 4px rgba(212,175,55,0.07);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.comment-emoji {
+  font-size: 1.3em;
+  user-select: none;
+}
+.comment-new {
+  background: #ffe082 !important;
+  color: #222 !important;
+  transform: scale(1.04) rotate(-2deg);
+}
+
